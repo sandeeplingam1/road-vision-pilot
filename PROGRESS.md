@@ -60,20 +60,46 @@ Production-ready SQL schema:
 - **Triggers:** Auto-update timestamps
 - **Indexes:** Optimized for geospatial queries, status filtering
 
+### 4. Backend API (FastAPI) ✅
+Complete REST API with comprehensive endpoints:
+
+#### Core Modules:
+- **`app/main.py`** - FastAPI application with CORS and routing
+- **`app/config.py`** - Pydantic settings management
+- **`app/models.py`** - SQLAlchemy ORM models
+- **`app/schemas.py`** - Pydantic request/response validation
+- **`app/database.py`** - Database session management
+- **`app/auth.py`** - Azure AD JWT authentication + RBAC
+
+#### Services:
+- **`services/detection_service.py`** - Detection CRUD with geospatial deduplication
+- **`services/blob_storage.py`** - Azure Blob Storage with SAS tokens
+- **`services/seeclickfix_service.py`** - SeeClickFix API integration
+
+#### API Routers:
+- **`routers/detections.py`** - List, get, approve, reject, delete detections
+- **`routers/devices.py`** - Device management
+- **`routers/analytics.py`** - Summary stats, category stats, heatmap data
+- **`routers/users.py`** - User management
+
+#### Features Implemented:
+- ✅ Azure AD authentication with role-based access control
+- ✅ Geospatial deduplication (50m radius, 7-day window)
+- ✅ SeeClickFix automated ticket creation
+- ✅ Blob Storage integration with SAS tokens
+- ✅ OpenAPI documentation (auto-generated)
+- ✅ CORS configuration
+- ✅ Request/response validation
+- ✅ Error handling
+
 ---
 
 ## 🚧 What's Next
 
 ### Immediate (Next 2-4 hours):
-1. **Backend API (FastAPI)**
-   - REST endpoints for detections, devices, users
-   - Azure AD authentication
-   - SeeClickFix integration service
-   - Image serving from Blob Storage
-
-2. **Azure Functions (Processing Pipeline)**
-   - Event Hub triggers
-   - Detection validation & storage
+1. **Azure Functions (Processing Pipeline)**
+   - Event Hub triggers to receive from IoT Hub
+   - Detection validation & storage to Blob/SQL
    - Deduplication logic
    - Business rules engine
 
@@ -106,11 +132,12 @@ Production-ready SQL schema:
 |-------|--------|-----------|
 | Phase 1: Infrastructure | ✅ Complete | 90% |
 | Phase 2: Edge Device | ✅ Complete | 85% |
-| Phase 3: Backend | 🚧 In Progress | 10% |
+| Phase 3: Backend API | ✅ Complete | 75% |
+| Phase 3: Azure Functions | 🚧 Not Started | 0% |
 | Phase 4: Dashboard | ⏸️ Not Started | 0% |
 | Phase 5: Testing | ⏸️ Not Started | 0% |
 
-**Overall Progress: ~35%** (of MVP)
+**Overall Progress: ~50%** (of MVP)
 
 ---
 
