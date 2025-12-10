@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "environment": {
+      "value": "dev"
+    },
+    "location": {
+      "value": "eastus"
+    },
+    "projectName": {
+      "value": "roaddetect"
+    },
+    "tags": {
+      "value": {
+        "Project": "Smart Road Detection",
+        "Environment": "Development",
+        "ManagedBy": "Bicep",
+        "CostCenter": "Public Works",
+        "Owner": "City of Midland"
+      }
+    }
+  }
+}
