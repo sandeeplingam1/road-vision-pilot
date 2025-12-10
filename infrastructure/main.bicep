@@ -1,4 +1,4 @@
-// Main infrastructure template for Midland Smart Road Detection System
+// Main infrastructure template for Smart Road Detection System
 targetScope = 'subscription'
 
 @description('Environment name (dev, staging, prod)')

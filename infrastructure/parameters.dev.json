@@ -17,7 +17,7 @@
         "Environment": "Development",
         "ManagedBy": "Bicep",
         "CostCenter": "Public Works",
-        "Owner": "City of Midland"
+        "Owner": "Your Organization"
       }
     }
   }

@@ -164,7 +164,7 @@ GO
 
 -- Insert default admin user (update with actual Azure AD OID)
 INSERT INTO users (email, full_name, role, azure_ad_oid)
-VALUES ('admin@midland.gov', 'System Administrator', 'admin', NULL);
+VALUES ('admin@yourorganization.com', 'System Administrator', 'admin', NULL);
 
 -- Create views for common queries
 GO

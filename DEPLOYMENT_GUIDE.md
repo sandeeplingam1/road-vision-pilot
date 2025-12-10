@@ -280,7 +280,7 @@ sqlcmd -S ${SQL_SERVER}.database.windows.net \
 
 # Run this SQL:
 INSERT INTO users (email, full_name, role, azure_ad_oid, is_active)
-VALUES ('your-email@midland.gov', 'Your Name', 'admin', 'YOUR_AZURE_AD_OBJECT_ID', 1);
+VALUES ('your-email@yourorganization.com', 'Your Name', 'admin', 'YOUR_AZURE_AD_OBJECT_ID', 1);
 GO
 
 -- To get your Azure AD Object ID, run:
