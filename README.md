@@ -1,6 +1,6 @@
-# Midland Smart Road Issue Detection System
+# Smart Road Issue Detection System
 
-An enterprise-grade AI-powered road issue detection system for the City of Midland. Automatically detects potholes, debris, illegal dumping, and infrastructure damage using cameras mounted on trash trucks, with automated SeeClickFix integration.
+An enterprise-grade AI-powered road issue detection system for municipal governments. Automatically detects potholes, debris, illegal dumping, and infrastructure damage using cameras mounted on trash trucks, with automated SeeClickFix integration.
 
 ## System Architecture
 
@@ -196,6 +196,6 @@ For bugs or feature requests, use the issue tracking system at [internal URL]
 
 ## License
 
-Copyright © 2024 City of Midland, Texas. All rights reserved.
+Copyright © 2024 [Your Organization]. All rights reserved.
 
 Internal use only. Not for public distribution.

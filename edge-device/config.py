@@ -67,7 +67,7 @@ class GPSConfig(BaseModel):
     
     enable_gps: bool = True
     gps_port: str = "/dev/ttyUSB0"
-    fallback_location: tuple[float, float] = (31.9973, -102.0779)  # Midland, TX
+    fallback_location: tuple[float, float] = (40.7128, -74.0060)  # Default coordinates
 
 
 class Config:

@@ -14,8 +14,8 @@ L.Icon.Default.mergeOptions({
 });
 
 export default function MapView() {
-    // Midland, TX coordinates
-    const center = [31.9973, -102.0779];
+    // Default center coordinates
+    const center = [40.7128, -74.0060];
 
     // Get all pending detections for map
     const { data: detections } = useQuery({

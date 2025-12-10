@@ -1,6 +1,6 @@
 # Road Detection Dashboard
 
-React-based frontend for the Midland Smart Road Detection System.
+React-based frontend for the Smart Road Detection System.
 
 ## Features
 

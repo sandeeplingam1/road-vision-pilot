@@ -23,7 +23,7 @@ export default function LoginPage() {
                         Road Detection System
                     </h1>
                     <p className="text-gray-600 mb-8">
-                        Smart road issue detection for the City of Midland
+                        Smart road issue detection for municipalities
                     </p>
 
                     <div className="grid grid-cols-3 gap-4 mb-8">

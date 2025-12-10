@@ -1,6 +1,6 @@
 # Backend API
 
-FastAPI-based REST API for the Midland Smart Road Detection System.
+FastAPI-based REST API for the Smart Road Detection System.
 
 ## Features
 
