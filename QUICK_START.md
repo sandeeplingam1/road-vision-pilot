@@ -1,4 +1,4 @@
-# 🚀 Quick Start - Automated Deployment
+#  Quick Start - Automated Deployment
 
 ## One-Command Deployment
 
@@ -20,16 +20,16 @@ Make sure you have:
 
 That's it! The script will:
 
-1. ✅ Check all prerequisites
-2. ✅ Login to Azure (opens browser)
-3. ✅ Ask if you want to use existing or create new resource group
-4. ✅ Deploy all infrastructure (IoT Hub, SQL, Storage, Functions, etc.)
-5. ✅ Setup database with schema
-6. ✅ Deploy backend API
-7. ✅ Deploy Azure Functions
-8. ✅ Deploy frontend dashboard
-9. ✅ Create IoT device for testing
-10. ✅ Show you all the URLs and next steps
+1.  Check all prerequisites
+2.  Login to Azure (opens browser)
+3.  Ask if you want to use existing or create new resource group
+4.  Deploy all infrastructure (IoT Hub, SQL, Storage, Functions, etc.)
+5.  Setup database with schema
+6.  Deploy backend API
+7.  Deploy Azure Functions
+8.  Deploy frontend dashboard
+9.  Create IoT device for testing
+10.  Show you all the URLs and next steps
 
 ### What the Script Does
 
@@ -110,7 +110,7 @@ brew install azure-cli
 
 After running `./deploy.sh`:
 
-✅ **Deployed Infrastructure**
+ **Deployed Infrastructure**
 - IoT Hub for devices
 - Event Hub for message processing
 - Azure SQL Database
@@ -119,13 +119,13 @@ After running `./deploy.sh`:
 - App Service for backend API
 - Static Web App for dashboard
 
-✅ **Configured Services**
+ **Configured Services**
 - All connection strings set
 - Database schema created
 - IoT device registered
 - Frontend connected to API
 
-✅ **Ready to Test**
+ **Ready to Test**
 - Backend API: `https://your-api.azurewebsites.net/api/docs`
 - Frontend: `https://your-dashboard.azurestaticapps.net`
 - Edge device: `edge-device/.env` configured

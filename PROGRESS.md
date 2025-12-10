@@ -1,8 +1,8 @@
 # Project Progress - Smart Road Detection System
 
-## ✅ What's Been Built (So Far)
+##  What's Been Built (So Far)
 
-### 1. Infrastructure as Code (Azure Bicep) ✅
+### 1. Infrastructure as Code (Azure Bicep) 
 Complete Infrastructure with modular Bicep templates:
 
 - **`infrastructure/main.bicep`** - Main orchestration template
@@ -21,7 +21,7 @@ Complete Infrastructure with modular Bicep templates:
 
 ---
 
-### 2. Edge AI Device System ✅
+### 2. Edge AI Device System 
 Complete Python-based edge detection system:
 
 #### Core Modules:
@@ -37,18 +37,18 @@ Complete Python-based edge detection system:
   - Telemetry loop (sends health metrics)
 
 #### Features Implemented:
-- ✅ Real-time video processing
-- ✅ YOLOv8 object detection
-- ✅ Privacy redaction (faces blurred)
-- ✅ Offline buffering (works without internet)
-- ✅ Automatic retry and upload when online
-- ✅ Image compression (reduces bandwidth by ~3x)
-- ✅ Device health monitoring
-- ✅ Configurable confidence thresholds
+-  Real-time video processing
+-  YOLOv8 object detection
+-  Privacy redaction (faces blurred)
+-  Offline buffering (works without internet)
+-  Automatic retry and upload when online
+-  Image compression (reduces bandwidth by ~3x)
+-  Device health monitoring
+-  Configurable confidence thresholds
 
 ---
 
- ### 3. Database Schema ✅
+ ### 3. Database Schema 
 Production-ready SQL schema:
 
 - **`detections`** table - Main detection records with geospatial indexing
@@ -60,7 +60,7 @@ Production-ready SQL schema:
 - **Triggers:** Auto-update timestamps
 - **Indexes:** Optimized for geospatial queries, status filtering
 
-### 4. Backend API (FastAPI) ✅
+### 4. Backend API (FastAPI) 
 Complete REST API with comprehensive endpoints:
 
 #### Core Modules:
@@ -83,14 +83,14 @@ Complete REST API with comprehensive endpoints:
 - **`routers/users.py`** - User management
 
 #### Features Implemented:
-- ✅ Azure AD authentication with role-based access control
-- ✅ Geospatial deduplication (50m radius, 7-day window)
-- ✅ SeeClickFix automated ticket creation
-- ✅ Blob Storage integration with SAS tokens
-- ✅ OpenAPI documentation (auto-generated)
-- ✅ CORS configuration
-- ✅ Request/response validation
-- ✅ Error handling
+-  Azure AD authentication with role-based access control
+-  Geospatial deduplication (50m radius, 7-day window)
+-  SeeClickFix automated ticket creation
+-  Blob Storage integration with SAS tokens
+-  OpenAPI documentation (auto-generated)
+-  CORS configuration
+-  Request/response validation
+-  Error handling
 
 ---
 
@@ -126,13 +126,13 @@ Complete REST API with comprehensive endpoints:
 
 ---
 
-## 📊 Progress Metrics
+##  Progress Metrics
 
 | Phase | Status | Completion |
 |-------|--------|-----------|
-| Phase 1: Infrastructure | ✅ Complete | 90% |
-| Phase 2: Edge Device | ✅ Complete | 85% |
-| Phase 3: Backend API | ✅ Complete | 75% |
+| Phase 1: Infrastructure |  Complete | 90% |
+| Phase 2: Edge Device |  Complete | 85% |
+| Phase 3: Backend API |  Complete | 75% |
 | Phase 3: Azure Functions | 🚧 Not Started | 0% |
 | Phase 4: Dashboard | ⏸️ Not Started | 0% |
 | Phase 5: Testing | ⏸️ Not Started | 0% |
@@ -141,7 +141,7 @@ Complete REST API with comprehensive endpoints:
 
 ---
 
-## 🎯 Can We Run This Now?
+##  Can We Run This Now?
 
 ### Edge Device: **YES** (with setup)
 ```bash
@@ -173,7 +173,7 @@ Need backend API + frontend dashboard
 
 ---
 
-## 💡 Architectural Highlights
+##  Architectural Highlights
 
 ### What Makes This Enterprise-Grade:
 
@@ -203,7 +203,7 @@ Need backend API + frontend dashboard
 
 ---
 
-## 🔥 Key Decisions Made
+##  Key Decisions Made
 
 1. **YOLOv8 vs Other Models**
    - Chose YOLOv8 for speed + accuracy balance
@@ -227,11 +227,11 @@ Need backend API + frontend dashboard
 
 ---
 
-## ⏰ Realistic Timeline Update
+##  Realistic Timeline Update
 
 Based on current progress:
 
-- **Week 1** ✅: Infrastructure + Edge Device (DONE)
+- **Week 1** : Infrastructure + Edge Device (DONE)
 - **Week 2** 🚧: Backend API + Functions (IN PROGRESS)
 - **Week 3**: Dashboard + SeeClickFix integration
 - **Week 4**: Testing + Documentation
@@ -243,7 +243,7 @@ We're ahead of schedule because infrastructure is fully automated!
 
 ---
 
-## 🚀 Next Steps for YOU
+##  Next Steps for YOU
 
 1. **Review the code** - Check edge-device/ and infrastructure/
 2. **Deploy infrastructure** - Run the Bicep templates to create Azure resources

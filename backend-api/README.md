@@ -4,13 +4,13 @@ FastAPI-based REST API for the Midland Smart Road Detection System.
 
 ## Features
 
-- ✅ Azure AD authentication with RBAC
-- ✅ RESTful endpoints for detections, devices, users
-- ✅ Geospatial deduplication
-- ✅ SeeClickFix integration
-- ✅ Analytics and reporting
-- ✅ OpenAPI documentation
-- ✅ Azure Blob Storage integration
+-  Azure AD authentication with RBAC
+-  RESTful endpoints for detections, devices, users
+-  Geospatial deduplication
+-  SeeClickFix integration
+-  Analytics and reporting
+-  OpenAPI documentation
+-  Azure Blob Storage integration
 
 ## Setup
 

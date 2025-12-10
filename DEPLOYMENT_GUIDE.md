@@ -1,26 +1,26 @@
-# 🚀 Complete Setup Guide - Everything You Need to Do
+#  Complete Setup Guide - Everything You Need to Do
 
 This is your **complete action list** to deploy the Smart Road Detection System. Follow these steps in order.
 
 ---
 
-## ✅ What's Already Built (No Action Required)
+##  What's Already Built (No Action Required)
 
 I've built everything for you:
-- ✅ Azure infrastructure (Bicep templates)
-- ✅ Edge AI device software (Python with YOLOv8)
-- ✅ Backend API (FastAPI with authentication)
-- ✅ Azure Functions (serverless processing)
-- ✅ Database schema (SQL)
-- ✅ Frontend dashboard (React with Azure AD)
+-  Azure infrastructure (Bicep templates)
+-  Edge AI device software (Python with YOLOv8)
+-  Backend API (FastAPI with authentication)
+-  Azure Functions (serverless processing)
+-  Database schema (SQL)
+-  Frontend dashboard (React with Azure AD)
 
 **Total: 80+ files, ~8,000+ lines of production code**
 
 ---
 
-## 📋 YOUR REQUIRED ACTIONS
+##  YOUR REQUIRED ACTIONS
 
-### ⏱️ Time Estimate: 4-5 hours total
+###  Time Estimate: 4-5 hours total
 
 ---
 
@@ -54,7 +54,7 @@ az deployment sub create \
 - Application Insights for monitoring
 - Key Vault for secrets
 
-**⚠️ SAVE THE OUTPUTS** - You'll need resource names!
+** SAVE THE OUTPUTS** - You'll need resource names!
 
 ---
 
@@ -311,7 +311,7 @@ az ad signed-in-user show --query id -o tsv
 
 ---
 
-## 🎯 Success Checklist
+##  Success Checklist
 
 After completing all steps, verify:
 
@@ -327,7 +327,7 @@ After completing all steps, verify:
 
 ---
 
-## 🆘 Troubleshooting
+##  Troubleshooting
 
 ### "Can't connect to SQL"
 - Check firewall: Azure Portal → SQL Server → Networking → Allow Azure services
@@ -347,7 +347,7 @@ After completing all steps, verify:
 
 ---
 
-## 📊 What You'll Have
+##  What You'll Have
 
 After completion:
 
@@ -359,7 +359,7 @@ After completion:
 
 ---
 
-## 💰 Expected Costs
+##  Expected Costs
 
 **Development** (~$150/month):
 - All services on minimum SKUs
@@ -387,7 +387,7 @@ az group delete --name roaddetect-dev-rg --yes
 
 ---
 
-## 🎉 You're Done!
+##  You're Done!
 
 Everything is ready to deploy. The entire codebase is production-ready.
 

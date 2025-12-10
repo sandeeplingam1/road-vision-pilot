@@ -4,14 +4,14 @@ React-based frontend for the Midland Smart Road Detection System.
 
 ## Features
 
-- ✅ Azure AD authentication (MSAL)
-- ✅ Detection queue with approval/reject workflow
-- ✅ Interactive map view with Leaflet
-- ✅ Analytics dashboard with charts  
-- ✅ Device monitoring and health metrics
-- ✅ User management (admin only)
-- ✅ Role-based access control
-- ✅ Responsive design with Tailwind CSS
+-  Azure AD authentication (MSAL)
+-  Detection queue with approval/reject workflow
+-  Interactive map view with Leaflet
+-  Analytics dashboard with charts  
+-  Device monitoring and health metrics
+-  User management (admin only)
+-  Role-based access control
+-  Responsive design with Tailwind CSS
 
 ## Setup
 
