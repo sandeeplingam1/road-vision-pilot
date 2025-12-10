@@ -7,7 +7,7 @@ FastAPI-based REST API for the Smart Road Detection System.
 -  Azure AD authentication with RBAC
 -  RESTful endpoints for detections, devices, users
 -  Geospatial deduplication
--  SeeClickFix integration
+-  Ticketing system integration
 -  Analytics and reporting
 -  OpenAPI documentation
 -  Azure Blob Storage integration

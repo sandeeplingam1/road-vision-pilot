@@ -65,7 +65,7 @@ npm run preview
 - Grid view of all detections
 - Filter by status and category
 - Approve/reject actions
-- Automatic SeeClickFix submission
+- Automatic ticketing system submission
 - Pagination
 
 ### Map View (`/map`)

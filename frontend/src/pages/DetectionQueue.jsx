@@ -36,7 +36,7 @@ export default function DetectionQueue() {
     });
 
     const handleApprove = (detection) => {
-        if (confirm('Approve this detection and submit to SeeClickFix?')) {
+        if (confirm('Approve this detection and submit to external ticketing system?')) {
             approveMutation.mutate({ id: detection.detection_id, data: {} });
         }
     };

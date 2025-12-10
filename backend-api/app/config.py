@@ -25,9 +25,9 @@ class Settings(BaseSettings):
     azure_ad_client_id: str
     azure_ad_client_secret: str | None = None
     
-    # SeeClickFix
-    seeclickfix_api_url: str = "https://seeclickfix.com/api/v2"
-    seeclickfix_api_key: str
+    # External Ticketing System (optional)
+    ticketing_api_url: str = "https://api.ticketing-system.com/v1"
+    ticketing_api_key: str = ""
     
     # Application Insights
     applicationinsights_connection_string: str | None = None

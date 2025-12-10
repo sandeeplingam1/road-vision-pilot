@@ -29,8 +29,8 @@ CREATE TABLE detections (
     reviewed_at DATETIME2 NULL,
     rejection_reason NVARCHAR(500) NULL,
     
-    -- SeeClickFix integration
-    seeclickfix_ticket_id NVARCHAR(100) NULL,
+    -- External ticketing system integration
+    ticketing_ticket_id NVARCHAR(100) NULL,
     submitted_at DATETIME2 NULL,
     
     INDEX IX_detections_status (status, detected_at DESC),
@@ -87,15 +87,15 @@ CREATE TABLE users (
     INDEX IX_users_role (role, is_active)
 );
 
--- SeeClickFix tickets table
-CREATE TABLE seeclickfix_tickets (
+-- External ticketing system tickets table
+CREATE TABLE ticketing_system_tickets (
     ticket_id UNIQUEIDENTIFIER PRIMARY KEY DEFAULT NEWID(),
     detection_id UNIQUEIDENTIFIER NOT NULL,
     
-    -- SeeClickFix data
-    scf_issue_id NVARCHAR(100) NULL,
-    scf_status NVARCHAR(50) NULL,
-    scf_url NVARCHAR(500) NULL,
+    -- External ticketing system data
+    external_ticket_id NVARCHAR(100) NULL,
+    external_status NVARCHAR(50) NULL,
+    external_url NVARCHAR(500) NULL,
     
     -- Retry logic
     submission_attempts INT NOT NULL DEFAULT 0,
@@ -107,7 +107,7 @@ CREATE TABLE seeclickfix_tickets (
     
     FOREIGN KEY (detection_id) REFERENCES detections(detection_id) ON DELETE CASCADE,
     INDEX IX_tickets_detection (detection_id),
-    INDEX IX_tickets_scf_id (scf_issue_id)
+    INDEX IX_tickets_external_id (external_ticket_id)
 );
 
 -- Audit log table

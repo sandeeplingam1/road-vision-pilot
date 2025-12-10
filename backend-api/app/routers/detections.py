@@ -2,6 +2,7 @@
 from fastapi import APIRouter, Depends, HTTPException, status, Query
 from sqlalchemy.orm import Session
 from typing import Optional, List
+from datetime import datetime
 
 from app.database import get_db
 from app.auth import get_current_user, require_reviewer, AuthenticatedUser
@@ -10,8 +11,8 @@ from app.schemas import (
     PaginatedResponse, DetectionStatus
 )
 from app.services.detection_service import detection_service
-from app.services.seeclickfix_service import seeclickfix_service
-from app.models import SeeClickFixTicket
+from app.services.ticketing_service import ticketing_service
+from app.models import TicketingSystemTicket
 import logging
 
 logger = logging.getLogger(__name__)
@@ -97,11 +98,11 @@ def get_map_detections(
 async def approve_detection(
     detection_id: str,
     approve_data: Optional[DetectionApprove] = None,
-    submit_to_scf: bool = Query(True, description="Submit to SeeClickFix immediately"),
+    submit_to_ticketing: bool = Query(True, description="Submit to external ticketing system immediately"),
     db: Session = Depends(get_db),
     user: AuthenticatedUser = Depends(require_reviewer),
 ):
-    """Approve a detection and optionally submit to SeeClickFix."""
+    """Approve a detection and optionally submit to external ticketing system."""
     try:
         # Approve detection
         detection = detection_service.approve_detection(
@@ -117,36 +118,36 @@ async def approve_detection(
                 detail=f"Detection not found: {detection_id}"
             )
         
-        # Submit to SeeClickFix if requested
-        if submit_to_scf:
+        # Submit to ticketing system if requested
+        if submit_to_ticketing:
             try:
-                scf_result = await seeclickfix_service.create_issue(
+                ticket_result = await ticketing_service.create_issue(
                     detection=detection,
                     image_url=detection.image_url,
                 )
                 
                 # Create ticket record
-                ticket = SeeClickFixTicket(
+                ticket = TicketingSystemTicket(
                     detection_id=detection.detection_id,
-                    scf_issue_id=scf_result.get("id"),
-                    scf_status=scf_result.get("status"),
-                    scf_url=scf_result.get("url"),
+                    external_ticket_id=ticket_result.get("id"),
+                    external_status=ticket_result.get("status"),
+                    external_url=ticket_result.get("url"),
                     submission_attempts=1,
                 )
                 db.add(ticket)
                 
                 # Update detection
                 detection.status = DetectionStatus.SUBMITTED
-                detection.seeclickfix_ticket_id = scf_result.get("id")
+                detection.ticketing_ticket_id = ticket_result.get("id")
                 detection.submitted_at = datetime.utcnow()
                 
                 db.commit()
                 db.refresh(detection)
                 
-                logger.info(f"Submitted detection {detection_id} to SeeClickFix: {ticket.scf_issue_id}")
+                logger.info(f"Submitted detection {detection_id} to ticketing system: {ticket.external_ticket_id}")
                 
             except Exception as e:
-                logger.error(f"Failed to submit to SeeClickFix: {e}")
+                logger.error(f"Failed to submit to ticketing system: {e}")
                 # Don't fail the approval, just log the error
                 # Ticket can be retried later
         

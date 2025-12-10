@@ -38,7 +38,7 @@ The script is **interactive** and will prompt you for:
 - Resource group name (or use existing)
 - SQL admin password
 - Azure AD tenant/client IDs
-- SeeClickFix API key (optional)
+- Ticketing System API key (optional, for third-party integration)
 - Device ID for testing
 
 ### Estimated Time

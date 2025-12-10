@@ -222,7 +222,7 @@ deploy_backend_api() {
     print_info "Enter Azure AD application details (from Azure Portal):"
     read -p "Azure AD Tenant ID: " TENANT_ID
     read -p "Azure AD Client ID: " CLIENT_ID
-    read -p "SeeClickFix API Key (optional): " SCF_API_KEY
+    read -p "Ticketing System API Key (optional): " SCF_API_KEY
     
     # Configure app settings
     print_info "Configuring App Service settings..."
@@ -234,7 +234,7 @@ deploy_backend_api() {
             AZURE_STORAGE_ACCOUNT_NAME="$STORAGE_ACCOUNT" \
             AZURE_AD_TENANT_ID="$TENANT_ID" \
             AZURE_AD_CLIENT_ID="$CLIENT_ID" \
-            SEECLICKFIX_API_KEY="$SCF_API_KEY"
+            TICKETING_API_KEY="$SCF_API_KEY"
     
     # Deploy code
     print_info "Deploying API code..."

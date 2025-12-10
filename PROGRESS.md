@@ -54,7 +54,7 @@ Production-ready SQL schema:
 - **`detections`** table - Main detection records with geospatial indexing
 - **`devices`** table - Truck/device management
 - **`users`** table - Staff accounts with role-based access
-- **`seeclickfix_tickets`** table - Integration tracking
+- **`ticketing_system_tickets`** table - External ticketing integration tracking
 - **`audit_log`** table - Full audit trail
 - **Views:** `vw_pending_detections`, `vw_detection_stats`
 - **Triggers:** Auto-update timestamps
@@ -74,7 +74,7 @@ Complete REST API with comprehensive endpoints:
 #### Services:
 - **`services/detection_service.py`** - Detection CRUD with geospatial deduplication
 - **`services/blob_storage.py`** - Azure Blob Storage with SAS tokens
-- **`services/seeclickfix_service.py`** - SeeClickFix API integration
+- **`services/ticketing_service.py`** - External ticketing system API integration
 
 #### API Routers:
 - **`routers/detections.py`** - List, get, approve, reject, delete detections
@@ -85,7 +85,7 @@ Complete REST API with comprehensive endpoints:
 #### Features Implemented:
 -  Azure AD authentication with role-based access control
 -  Geospatial deduplication (50m radius, 7-day window)
--  SeeClickFix automated ticket creation
+-  External ticketing system automated ticket creation
 -  Blob Storage integration with SAS tokens
 -  OpenAPI documentation (auto-generated)
 -  CORS configuration
@@ -233,7 +233,7 @@ Based on current progress:
 
 - **Week 1** : Infrastructure + Edge Device (DONE)
 - **Week 2** 🚧: Backend API + Functions (IN PROGRESS)
-- **Week 3**: Dashboard + SeeClickFix integration
+- **Week 3**: Dashboard + Ticketing system integration
 - **Week 4**: Testing + Documentation
 - **Week 5-6**: Deployment + Pilot
 

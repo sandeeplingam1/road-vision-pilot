@@ -66,14 +66,14 @@ class Detection(Base):
     reviewed_at = Column(DateTime, nullable=True)
     rejection_reason = Column(String(500), nullable=True)
     
-    # SeeClickFix
-    seeclickfix_ticket_id = Column(String(100), nullable=True)
+    # External ticketing system
+    ticketing_ticket_id = Column(String(100), nullable=True)
     submitted_at = Column(DateTime, nullable=True)
     
     # Relationships
     device = relationship("Device", back_populates="detections")
     reviewer = relationship("User", foreign_keys=[reviewed_by])
-    ticket = relationship("SeeClickFixTicket", back_populates="detection", uselist=False)
+    ticket = relationship("TicketingSystemTicket", back_populates="detection", uselist=False)
     
     # Indexes
     __table_args__ = (
@@ -143,17 +143,17 @@ class User(Base):
     )
 
 
-class SeeClickFixTicket(Base):
-    """SeeClickFix ticket model."""
-    __tablename__ = "seeclickfix_tickets"
+class TicketingSystemTicket(Base):
+    """External ticketing system ticket model."""
+    __tablename__ = "ticketing_system_tickets"
     
     ticket_id = Column(UNIQUEIDENTIFIER, primary_key=True, default=uuid.uuid4)
     detection_id = Column(UNIQUEIDENTIFIER, ForeignKey("detections.detection_id", ondelete="CASCADE"), nullable=False)
     
-    # SeeClickFix data
-    scf_issue_id = Column(String(100), nullable=True)
-    scf_status = Column(String(50), nullable=True)
-    scf_url = Column(String(500), nullable=True)
+    # External ticketing system data
+    external_ticket_id = Column(String(100), nullable=True)
+    external_status = Column(String(50), nullable=True)
+    external_url = Column(String(500), nullable=True)
     
     # Retry logic
     submission_attempts = Column(Integer, nullable=False, default=0)
@@ -168,7 +168,7 @@ class SeeClickFixTicket(Base):
     
     __table_args__ = (
         Index('ix_tickets_detection', 'detection_id'),
-        Index('ix_tickets_scf_id', 'scf_issue_id'),
+        Index('ix_tickets_external_id', 'external_ticket_id'),
     )
 
 

@@ -66,7 +66,7 @@ class DetectionResponse(DetectionBase):
     reviewed_by: Optional[str] = None
     reviewed_at: Optional[datetime] = None
     rejection_reason: Optional[str] = None
-    seeclickfix_ticket_id: Optional[str] = None
+    ticketing_ticket_id: Optional[str] = None
     
     class Config:
         from_attributes = True
@@ -168,14 +168,14 @@ class PaginatedResponse(BaseModel):
     total_pages: int
 
 
-# SeeClickFix schemas
-class SeeClickFixTicketResponse(BaseModel):
-    """Schema for SeeClickFix ticket response."""
+# External Ticketing System schemas
+class TicketingSystemTicketResponse(BaseModel):
+    """Schema for external ticketing system ticket response."""
     ticket_id: str
     detection_id: str
-    scf_issue_id: Optional[str] = None
-    scf_status: Optional[str] = None
-    scf_url: Optional[str] = None
+    external_ticket_id: Optional[str] = None
+    external_status: Optional[str] = None
+    external_url: Optional[str] = None
     submission_attempts: int
     last_error: Optional[str] = None
     

@@ -1,4 +1,4 @@
-"""SeeClickFix API integration service."""
+"""External Ticketing System API integration service."""
 import logging
 import httpx
 from typing import Optional, Dict, Any
@@ -11,12 +11,12 @@ logger = logging.getLogger(__name__)
 settings = get_settings()
 
 
-class SeeClickFixService:
-    """Service for SeeClickFix API integration."""
+class TicketingService:
+    """Service for external ticketing system API integration."""
     
     def __init__(self):
-        self.api_url = settings.seeclickfix_api_url
-        self.api_key = settings.seeclickfix_api_key
+        self.api_url = settings.ticketing_api_url
+        self.api_key = settings.ticketing_api_key
         self.headers = {
             "Accept": "application/json",
             "Content-Type": "application/json",
@@ -28,17 +28,17 @@ class SeeClickFixService:
         image_url: Optional[str] = None
     ) -> Dict[str, Any]:
         """
-        Create an issue in SeeClickFix.
+        Create an issue in the external ticketing system.
         
         Args:
             detection: Detection object
             image_url: Public URL to detection image
             
         Returns:
-            SeeClickFix API response
+            Ticketing system API response
         """
         try:
-            # Map category to SeeClickFix request type
+            # Map category to ticketing system request type
             request_type = self._map_category(detection.category)
             
             # Create issue payload
@@ -68,21 +68,21 @@ class SeeClickFixService:
                 result = response.json()
                 
                 logger.info(
-                    f"Created SeeClickFix issue {result.get('id')} "
+                    f"Created ticketing system issue {result.get('id')} "
                     f"for detection {detection.detection_id}"
                 )
                 
                 return result
                 
         except httpx.HTTPStatusError as e:
-            logger.error(f"SeeClickFix API error: {e.response.status_code} - {e.response.text}")
+            logger.error(f"Ticketing system API error: {e.response.status_code} - {e.response.text}")
             raise
         except Exception as e:
-            logger.error(f"Failed to create SeeClickFix issue: {e}")
+            logger.error(f"Failed to create ticketing system issue: {e}")
             raise
     
     async def get_issue_status(self, issue_id: str) -> Dict[str, Any]:
-        """Get status of a SeeClickFix issue."""
+        """Get status of a ticketing system issue."""
         try:
             async with httpx.AsyncClient() as client:
                 response = await client.get(
@@ -101,10 +101,10 @@ class SeeClickFixService:
     
     def _map_category(self, category: str) -> str:
         """
-        Map internal category to SeeClickFix request type.
+        Map internal category to ticketing system request type.
         
         Note: This mapping should be configured based on your city's
-        SeeClickFix setup. These are example mappings.
+        ticketing system setup. These are example mappings.
         """
         category_map = {
             "pothole": "Pothole",
@@ -132,6 +132,5 @@ class SeeClickFixService:
             f"Location: {detection.latitude:.6f}, {detection.longitude:.6f}"
         )
 
-
 # Global instance
-seeclickfix_service = SeeClickFixService()
+ticketing_service = TicketingService()

@@ -1,13 +1,13 @@
 # Smart Road Issue Detection System
 
-An enterprise-grade AI-powered road issue detection system for municipal governments. Automatically detects potholes, debris, illegal dumping, and infrastructure damage using cameras mounted on trash trucks, with automated SeeClickFix integration.
+An enterprise-grade AI-powered road issue detection system for municipal governments. Automatically detects potholes, debris, illegal dumping, and infrastructure damage using cameras mounted on trash trucks, with automated ticketing system integration.
 
 ## System Architecture
 
 - **Edge AI Devices**: YOLOv8-based detection running on Jetson Nano/Orin in city vehicles
 - **Cloud Backend**: Event-driven Azure architecture (IoT Hub → Event Hub → Functions → SQL/Blob)
 - **Staff Dashboard**: React-based web UI for detection review and approval
-- **SeeClickFix Integration**: Automated ticket creation with retry logic and deduplication
+- **Ticketing System Integration**: Automated ticket creation with retry logic and deduplication
 
 ## Project Structure
 
