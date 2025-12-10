@@ -186,16 +186,14 @@ Access monitoring dashboards in Azure Portal:
 
 ### Technical Support
 
-Contact: [IT Department Contact]
-Email: [support@midland.gov]
-Hours: Monday-Friday, 8 AM - 5 PM CST
+For technical support and system administration questions, contact your IT department or system administrator.
 
 ### Issue Reporting
 
-For bugs or feature requests, use the issue tracking system at [internal URL]
+For bugs or feature requests, use your organization's issue tracking system or repository issues.
 
 ## License
 
 Copyright © 2024 [Your Organization]. All rights reserved.
 
-Internal use only. Not for public distribution.
+This is an open-source project template. Update license terms as needed for your organization.
