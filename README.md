@@ -56,6 +56,17 @@ cd road-vision-pilot
 
 See [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md) for detailed step-by-step instructions.
 
+## 📖 Documentation
+
+**New to this project? Start here:** → **[GETTING_STARTED.md](GETTING_STARTED.md)** ← Complete beginner's guide
+
+### Quick Links
+- 🚀 [Quick Start](GETTING_STARTED.md#quick-start-choose-your-path) - Get running in 15 minutes
+- 📘 [Full Deployment Guide](DEPLOYMENT_GUIDE.md) - Step-by-step instructions  
+- 🔧 [Troubleshooting](GETTING_STARTED.md#troubleshooting) - Common issues & solutions
+- 🤝 [Contributing](CONTRIBUTING.md) - How to contribute
+- 🔒 [Security](SECURITY.md) - Report vulnerabilities
+
 ## Project Structure
 
 ```
