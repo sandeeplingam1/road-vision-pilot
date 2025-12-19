@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
+
+name: road-vision-pilot
+metadata:
+  template: road-vision-pilot@0.0.1-beta
+
+services:
+  backend-api:
+    project: ./backend-api
+    language: python
+    host: appservice
+    
+  backend-functions:
+    project: ./backend-functions
+    language: python
+    host: function
+    
+  frontend:
+    project: ./frontend
+    language: js
+    host: staticwebapp
+
+hooks:
+  postprovision:
+    windows:
+      shell: pwsh
+      run: |
+        Write-Host "Running post-provision setup..."
+        ./scripts/post-provision.ps1
+    posix:
+      shell: sh
+      run: |
+        echo "Running post-provision setup..."
+        ./scripts/post-provision.sh
+        
+  postdeploy:
+    windows:
+      shell: pwsh
+      run: |
+        Write-Host "Deployment complete!"
+        Write-Host "Backend API: $(azd env get-values | grep AZURE_APP_SERVICE_URL)"
+        Write-Host "Frontend: $(azd env get-values | grep AZURE_STATIC_WEB_APP_URL)"
+    posix:
+      shell: sh
+      run: |
+        echo "Deployment complete!"
+        echo "Backend API: $(azd env get-values | grep AZURE_APP_SERVICE_URL)"
+        echo "Frontend: $(azd env get-values | grep AZURE_STATIC_WEB_APP_URL)"

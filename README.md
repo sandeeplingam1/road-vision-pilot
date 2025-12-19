@@ -1,13 +1,60 @@
 # Smart Road Issue Detection System
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Azure](https://img.shields.io/badge/Azure-Cloud-blue)](https://azure.microsoft.com)
+[![Python](https://img.shields.io/badge/Python-3.10+-blue)](https://www.python.org)
+[![Node.js](https://img.shields.io/badge/Node.js-18+-green)](https://nodejs.org)
+
 An enterprise-grade AI-powered road issue detection system for municipal governments. Automatically detects potholes, debris, illegal dumping, and infrastructure damage using cameras mounted on trash trucks, with automated ticketing system integration.
 
-## System Architecture
+## ✨ Key Features
 
-- **Edge AI Devices**: YOLOv8-based detection running on Jetson Nano/Orin in city vehicles
-- **Cloud Backend**: Event-driven Azure architecture (IoT Hub → Event Hub → Functions → SQL/Blob)
-- **Staff Dashboard**: React-based web UI for detection review and approval
-- **Ticketing System Integration**: Automated ticket creation with retry logic and deduplication
+- **🚛 Edge AI Detection** - YOLOv8-based real-time detection on Jetson Nano/Orin
+- **☁️ Cloud-Native Architecture** - Event-driven Azure services (IoT Hub → Functions → SQL)
+- **👥 Review Dashboard** - React-based web UI for staff to review and approve detections
+- **🎫 Ticketing Integration** - Automated ticket creation with any ticketing platform
+- **🔒 Privacy-First** - On-device face and license plate redaction
+- **📊 Analytics** - Geographic heatmaps and detection insights
+
+## 🚀 Quick Start
+
+### Option 1: Azure Developer CLI (Recommended)
+
+The fastest way to deploy everything to Azure:
+
+```bash
+# Install Azure Developer CLI
+curl -fsSL https://aka.ms/install-azd.sh | bash
+
+# Login to Azure
+azd auth login
+
+# Deploy everything with one command
+azd up
+```
+
+This will:
+- ✅ Create all Azure resources (IoT Hub, SQL, Storage, Functions, App Service)
+- ✅ Deploy backend API and frontend
+- ✅ Configure networking and security
+- ✅ Set up monitoring with Application Insights
+
+**Time**: ~15-20 minutes
+
+### Option 2: Automated Deployment Script
+
+```bash
+# Clone repository
+git clone https://github.com/sandeeplingam1/road-vision-pilot.git
+cd road-vision-pilot
+
+# Run deployment script
+./deploy.sh
+```
+
+### Option 3: Manual Deployment
+
+See [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md) for detailed step-by-step instructions.
 
 ## Project Structure
 
